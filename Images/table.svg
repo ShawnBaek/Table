@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="266" viewBox="0 0 920 266">
+<title>Table — print(table: cities)</title>
+<rect width="100%" height="100%" rx="14" fill="#111214"/>
+<text x="42" y="144" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="100" font-weight="700" letter-spacing="-6" fill="#fafafa">Table</text>
+<text x="49" y="193" font-size="21" fill="#c8c8ca" font-family="Menlo, Consolas, monospace">print(table: cities)</text>
+<path d="M397 41V224 M578.2 41V224 M683.9 41V224 M865.1 41V224 M397 41H865.1 M397 102H865.1 M397 224H865.1" stroke="#919398" stroke-width="1.4" fill="none"/>
+<g font-family="Menlo, Consolas, monospace" font-size="22" fill="#fafafa">
+<text y="79.5" fill="#bfc3c7"><tspan x="419.6" textLength="60.4" lengthAdjust="spacingAndGlyphs">city</tspan><tspan x="600.9" textLength="60.4" lengthAdjust="spacingAndGlyphs">code</tspan><tspan x="706.5" textLength="135.9" lengthAdjust="spacingAndGlyphs">localTime</tspan></text>
+<text y="140.5"><tspan x="419.6" textLength="60.4" lengthAdjust="spacingAndGlyphs">서울</tspan><tspan x="600.9" textLength="45.3" lengthAdjust="spacingAndGlyphs">SEL</tspan><tspan x="706.5" textLength="75.5" lengthAdjust="spacingAndGlyphs">09:00</tspan></text>
+<text y="171"><tspan x="419.6" textLength="60.4" lengthAdjust="spacingAndGlyphs">東京</tspan><tspan x="600.9" textLength="45.3" lengthAdjust="spacingAndGlyphs">TYO</tspan><tspan x="706.5" textLength="75.5" lengthAdjust="spacingAndGlyphs">09:00</tspan></text>
+<text y="201.5"><tspan x="419.6" textLength="135.9" lengthAdjust="spacingAndGlyphs">Singapore</tspan><tspan x="600.9" textLength="45.3" lengthAdjust="spacingAndGlyphs">SIN</tspan><tspan x="706.5" textLength="75.5" lengthAdjust="spacingAndGlyphs">08:00</tspan></text>
+</g>
+</svg>
