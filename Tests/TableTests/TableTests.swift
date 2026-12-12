@@ -1,5 +1,7 @@
 import Testing
+#if canImport(os)
 import os
+#endif
 @testable import Table
 
 // MARK: - Basic Table Tests (Migrated from XCTest)
@@ -380,7 +382,7 @@ struct PerformanceTests {
         }
 
         // This should complete without timeout
-        let output = print(table: data)
+        let output = TableRenderer.render(data)
         #expect(!output.isEmpty)
     }
 }
@@ -645,6 +647,7 @@ struct VariableWidthTests {
 
 struct LoggerIntegrationTests {
 
+    #if canImport(os)
     @Test func tableOutputCanBeLoggedWithOSLogger() {
         // Create a Logger instance
         let logger = Logger(subsystem: "com.table.tests", category: "TableTests")
@@ -687,6 +690,8 @@ struct LoggerIntegrationTests {
         logger.info("Unicode table:\n\(tableOutput)")
     }
 
+    #endif
+
     @Test func tableOutputToCustomTextOutputStream() {
         // Test that Table works with custom TextOutputStream (similar to how Logger might capture output)
         var capturedOutput = ""
@@ -705,7 +710,13 @@ struct LoggerIntegrationTests {
 
 // MARK: - Logger.table() Extension Tests
 
+#if canImport(os)
 struct LoggerTableExtensionTests {
+    @Test func nativeLogWithTable() {
+        let logger = Logger(subsystem: "com.table.tests", category: "Native")
+        logger.log(level: .debug, table: [(name: "Seoul", code: 82)], alignment: .center)
+    }
+
 
     @Test func loggerTableWith1DStringArray() {
         let logger = Logger(subsystem: "com.table.tests", category: "LoggerExtension")
@@ -795,3 +806,4 @@ struct LoggerTableExtensionTests {
         )
     }
 }
+#endif

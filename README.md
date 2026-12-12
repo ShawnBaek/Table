@@ -1,295 +1,186 @@
-![Swift](https://img.shields.io/badge/Swift-6.1+-orange) ![Platforms](https://img.shields.io/badge/Platforms-macOS%20|%20iOS%20|%20tvOS%20|%20watchOS-blue) ![SPM](https://img.shields.io/badge/SPM-compatible-brightgreen) ![License](https://img.shields.io/badge/License-MIT-lightgrey)
+<img src="Images/table.svg" width="920" alt="Table — print(table: cities) displays Seoul, Tokyo and Singapore with city, code and localTime columns.">
 
-# Table
-
-Swift library for beautifully formatted table output — supports Unicode, CJK, emoji, and `os.Logger`.
-
-You can print the table bypassing the Any data!
-[e.g., `1d array`,` 2d array`, and `dictionary`]
-
-It inspired by `javascript` `console.table`.
-
-I'm sure if you practice coding interviews, it helps you a lot. You don't need to struggle for checking results using a build-in print function!
-
-## Requirements
-
-- **Swift 6.1+** (Xcode 16+ or Swift 6.1 toolchain on Linux)
-- macOS 11+ / iOS 14+ / tvOS 14+ / watchOS 7+
-
-## Usage
+**You already know how to use Table.** Add `table:` to `print` or `logger.log`.
 
 ```swift
 import Table
-//1D Array of String with Header
-print(table: ["Good", "Very Good", "Happy", "Cool!"], header: ["Wed", "Thu", "Fri", "Sat"])
 
-//1D Array of Int
-print(table: [2, 94231, 241245125125])
+let cities = [
+    (city: "서울", code: "SEL", localTime: "09:00"),
+    (city: "東京", code: "TYO", localTime: "09:00"),
+    (city: "Singapore", code: "SIN", localTime: "08:00"),
+]
 
-//1D Array of Double
-print(table: [2.0, 931, 214.24124])
-
-//2D Array of String
-print(table: [["1", "HELLOW"], ["2", "WOLLEH"]], header: ["Index", "Words"])
-
-//2D Array of String, but Length is not equal!
-print(table: [["1", "b2"], ["Hellow", "Great!"], ["sdjfklsjdfklsadf", "dsf", "1"]])
-
-//2D Array of Int, but Length is not equal!
-print(table: [[1, 2, 3], [4, 5, 6], [7, 8, 9, 10]])
-
-//D.I.C.T.I.O.N.A.R.Y!!
-print(table: ["1": 1, 2: "Hellow?", 1.2: 0, "I'm Table": [1, 2, 3, 2, 1]], header: ["key", "value"])
+print(table: cities, style: .unicode)
 ```
+
+**Halfwidth and fullwidth support** · [Japanese examples](#halfwidth-and-fullwidth-characters) · [Install](#install) · [Swift on Server](#swift-on-server) · [Performance](#performance)
+
+## Install
+
+Swift 6.1+ · Linux · macOS 11+ · iOS 14+ · tvOS 14+ · watchOS 7+
+
+In Xcode, choose **File → Add Package Dependencies** and paste the URL below. Choose **Up to Next Major Version** from `2.2.0` and add the **Table** product.
+
+```text
+https://github.com/ShawnBaek/Table.git
+```
+
+In `Package.swift`, add the package and link the product to your target.
 
 ```swift
-+------+-----------+-------+-------+
-| Wed  | Thu       | Fri   | Sat   |
-+------+-----------+-------+-------+
-| Good | Very Good | Happy | Cool! |
-+------+-----------+-------+-------+
+// Package dependencies
+.package(url: "https://github.com/ShawnBaek/Table.git", from: "2.2.0")
 
-+---+-------+--------------+
-| 2 | 94231 | 241245125125 |
-+---+-------+--------------+
-
-+-----+-------+-----------+
-| 2.0 | 931.0 | 214.24124 |
-+-----+-------+-----------+
-
-+-------+--------+
-| Index | Words  |
-+-------+--------+
-| 1     | HELLOW |
-| 2     | WOLLEH |
-+-------+--------+
-
-+------------------+--------+---+
-| 1                | b2     |   |
-| Hellow           | Great! |   |
-| sdjfklsjdfklsadf | dsf    | 1 |
-+------------------+--------+---+
-
-+---+---+---+----+
-| 1 | 2 | 3 |    |
-| 4 | 5 | 6 |    |
-| 7 | 8 | 9 | 10 |
-+---+---+---+----+
-
-+-----------+-----------------+
-| key       | value           |
-+-----------+-----------------+
-| 2         | Hellow?         |
-| I'm Table | [1, 2, 3, 2, 1] |
-| 1.2       | 0               |
-| 1         | 1               |
-+-----------+-----------------+
-
+// Target dependencies
+.product(name: "Table", package: "Table")
 ```
 
-## Support Distribution
-The default distribution is `fillProportionally`.
+Run the example above and look for three rows with the tuple labels as headers. From a checkout, run `swift run TableDemo` to see [both examples](Examples/TableDemo/main.swift).
+
+## Designed to feel like Swift
+
+I wanted something like JavaScript’s `console.table()` while practicing coding interviews in Swift.
+
+```diff
+- print(cities)
++ print(table: cities)
+```
+
+Use the values you already have. You don’t need to adopt a protocol.
 
 ```swift
-print(table: ["Good", "Very Good", "Happy", "Cool!"], header: ["Wed", "Thu", "Fri", "Sat"])
-```
-```swift
-+------+-----------+-------+-------+
-| Wed  | Thu       | Fri   | Sat   |
-+------+-----------+-------+-------+
-| Good | Very Good | Happy | Cool! |
-+------+-----------+-------+-------+
-```
+print(table: [2, 3, 5, 7])
+print(table: [[1, 2], [3, 4]], header: ["x", "y"])
+print(table: ["GET": 200, "POST": 201], header: ["Method", "Status"])
+print(table: (name: "Shawn", city: "Singapore"))
 
-But It can be set by `fillEqually` like below
+struct Flight: Codable {
+    let code: String
+    let gate: Int?
+}
 
-```swift
-print(
-    table: ["Good", "Very Good", "Happy", "Cool!"], 
-    header: ["Wed", "Thu", "Fri", "Sat"], 
-    distribution: .fillEqually
-)
-```
-```swift
-+-----------+-----------+-----------+-----------+
-| Wed       | Thu       | Fri       | Sat       |
-+-----------+-----------+-----------+-----------+
-| Good      | Very Good | Happy     | Cool!     |
-+-----------+-----------+-----------+-----------+
+print(table: [Flight(code: "SQ", gate: 7), Flight(code: "KE", gate: nil)])
 ```
 
-## SPM Support
+| Input | Output |
+| --- | --- |
+| Flat array, including `[Character]` | One horizontal row |
+| Nested arrays | One row per array. Missing cells stay blank. |
+| Dictionary | Key and value columns in iteration order |
+| Tuples | One column per element. Named elements supply headers. |
+| Structs and classes | Stored properties, including inherited fields |
+| Optionals and enums | The wrapped value or `nil`, and the case with its associated values |
 
-The table is only supported SPM (Swift Package Management)
+Use rows of the same shape. A custom `header` replaces the inferred labels. Values with a custom string description use that description. Table reflects model fields, including those of `Encodable` and `Decodable` types. It does not run your encoder or apply `CodingKeys`.
 
-![Add Swift Package](Images/spm.png)
-![Check Table Version](Images/installed.png)
-![Done](Images/package.png)
+**Choose the fields you log.** Reflection can include private properties. Project sensitive models into safe tuples first, for example `flights.map { (code: $0.code, gate: $0.gate) }`.
 
+## Inspired by Auto Layout
 
+If you’ve used `UIStackView`, the layout options should feel familiar.
 
-## Table Style
-
-Choose between ASCII (default) or Unicode box-drawing characters:
-
-### ASCII Style (Default)
-```swift
-print(table: [["1", "Hello"], ["2", "World"]], header: ["ID", "Word"])
-```
-```
-+----+-------+
-| ID | Word  |
-+----+-------+
-| 1  | Hello |
-| 2  | World |
-+----+-------+
-```
-
-### Unicode Style (MySQL-like)
-```swift
-print(table: [["1", "Hello"], ["2", "World"]], header: ["ID", "Word"], style: .unicode)
-```
-```
-┌────┬───────┐
-│ ID │ Word  │
-├────┼───────┤
-│ 1  │ Hello │
-│ 2  │ World │
-└────┴───────┘
-```
-
-## Multi-Language Support
-
-Table correctly handles CJK characters, Korean Hangul, Japanese Kana, Arabic, and emoji with proper column alignment:
+| UIKit concept | How Table uses it |
+| --- | --- |
+| `intrinsicContentSize` | Measure the visible width of the header and cells. |
+| `.fillProportionally` | Fit each column to its widest value. This is the default. |
+| `.fillEqually` | Give every column the width of the widest value in the table. |
+| `spacing` | Pad each side of a cell with spaces. The default is 1, clamped to 0–256. |
+| `alignment` | Place text at the leading edge, in the center or at the trailing edge. |
 
 ```swift
-// Mixed language table with Unicode style
-print(table: [
-    ["Hello", "你好", "안녕하세요"],
-    ["World", "世界", "반갑습니다"]
-], header: ["EN", "CN", "Korean"], style: .unicode)
-```
-```
-┌───────┬──────┬────────────┐
-│ EN    │ CN   │ Korean     │
-├───────┼──────┼────────────┤
-│ Hello │ 你好 │ 안녕하세요 │
-│ World │ 世界 │ 반갑습니다 │
-└───────┴──────┴────────────┘
+print(table: [1, 200], distribution: .fillEqually, alignment: .center, spacing: 1)
 ```
 
-Multiple languages can also be mixed within the same value:
+```text
++-----+-----+
+|  1  | 200 |
++-----+-----+
+```
+
+The table grows to fit the data. It doesn’t stretch to fill the terminal. Use `.leading`, `.center` or `.trailing` for alignment and `.ascii` or `.unicode` for borders.
+
+## Halfwidth and fullwidth characters
+
+Japanese **半角** and **全角** text can share a column. `ｶﾞ` uses a halfwidth kana and a spacing sound mark. `ガ` uses one fullwidth kana. Table gives each two terminal columns.
 
 ```swift
 print(table: [
-    ["안녕 Hello", "KR + EN"],
-    ["你好 Hello", "CN + EN"],
-    ["你好 안녕", "CN + KR"]
-], header: ["Value", "Pair"], style: .unicode)
-```
-```
-┌────────────┬─────────┐
-│ Value      │ Pair    │
-├────────────┼─────────┤
-│ 안녕 Hello │ KR + EN │
-│ 你好 Hello │ CN + EN │
-│ 你好 안녕  │ CN + KR │
-└────────────┴─────────┘
+    ["Halfwidth", "ｶﾞｲﾄﾞ", "ABC 123"],
+    ["Fullwidth", "ガイド", "ＡＢＣ １２３"],
+    ["Mixed", "東京 Tokyo", "서울 Seoul"],
+    ["Emoji", "👋 🎉", "☕ 🚀"],
+], header: ["Text", "Sample", "More"], style: .unicode)
 ```
 
-### Emoji Support
+<img src="Images/widths.svg" width="740" alt="The halfwidth ｶﾞｲﾄﾞ, fullwidth ガイド, mixed Korean and Japanese, and emoji rows share the same column boundaries.">
 
-```swift
-print(table: ["👋", "🎉", "🚀"], style: .unicode)
-```
-```
-┌────┬────┬────┐
-│ 👋 │ 🎉 │ 🚀 │
-└────┴────┴────┘
-```
+[Plain-text output](Examples/output.txt) · Both illustrations use cell positions captured from the Linux demo in xterm.js with its Unicode 11 width provider.
 
-## Control Character Handling
+Table uses [Unicode East Asian Width](https://www.unicode.org/reports/tr11/) and measures emoji sequences as a unit. Ambiguous characters default to one column. Fonts, bidirectional text and terminal settings can affect the final alignment. For example, xterm.js’s experimental grapheme mode treats `ｶﾞ` as one column. Some terminals split joined emoji into multiple glyphs. Control characters such as tabs and line breaks appear as escaped text.
 
-Control characters are automatically escaped to prevent layout corruption:
+## Logging
 
-```swift
-print(table: ["Line1\nLine2", "Tab\there"])
-// Displays as: | Line1\nLine2 | Tab\there |
-```
-
-## Logger Integration
-
-Table extends Apple's [os.Logger](https://developer.apple.com/documentation/os/logger) with a `table()` method for easy logging:
+### Apple platforms
 
 ```swift
 import os
 import Table
 
-let logger = Logger(subsystem: "com.myapp", category: "DataDisplay")
-
-// 1D Array of String with Header
-logger.table(["Good", "Very Good", "Happy", "Cool!"], header: ["Wed", "Thu", "Fri", "Sat"])
-
-// 1D Array of Int
-logger.table([2, 94231, 241245125125])
-
-// 1D Array of Double
-logger.table([2.0, 931, 214.24124])
-
-// 2D Array of String
-logger.table([["1", "HELLOW"], ["2", "WOLLEH"]], header: ["Index", "Words"])
-
-// 2D Array with unequal columns
-logger.table([["1", "b2"], ["Hellow", "Great!"], ["sdjfklsjdfklsadf", "dsf", "1"]])
-
-// 2D Array of Int
-logger.table([[1, 2, 3], [4, 5, 6], [7, 8, 9, 10]])
-
-// Dictionary
-logger.table(["name": "Alice", "age": 30] as [AnyHashable: Any], header: ["key", "value"])
+let logger = Logger(subsystem: "com.example.app", category: "Flights")
+logger.log(level: .debug, table: cities)
 ```
 
-### Logger Options
+Existing `logger.table(cities)` calls still work. Both use Unicode borders and send one entry to the unified log without printing another copy to stdout. The system may redact or truncate the message.
+
+### Swift on Server
+
+Add the **TableLogging** product to a target that already uses [swift-log](https://github.com/apple/swift-log) 1.11 or later in the 1.x series. The core **Table** target does not import Logging.
 
 ```swift
-// Choose table style (default: .unicode)
-logger.table(data, style: .ascii)    // +----+----+
-logger.table(data, style: .unicode)  // ┌────┬────┐
-
-// Choose log level (default: .info)
-logger.table(data, level: .debug)
-logger.table(data, level: .error)
-
-// Choose distribution
-logger.table(data, distribution: .fillEqually)
+.product(name: "TableLogging", package: "Table")
 ```
 
-Output in Console.app:
+```swift
+import Logging
+import TableLogging
+
+let logger = Logger(label: "com.example.api")
+let requests = [(route: "/cities", status: 200, ms: 12)]
+logger.log(level: .info, table: requests, metadata: ["request-id": "abc"])
 ```
-┌───────┬─────┐
-│ Name  │ Age │
-├───────┼─────┤
-│ Alice │ 30  │
-│ Bob   │ 25  │
-└───────┴─────┘
+
+When the log level is disabled, the table expression is skipped. Keep searchable values in metadata. Use tables for small diagnostic snapshots.
+
+## Rendering without printing
+
+```swift
+let text = TableRenderer.render(cities, style: .unicode)
+var buffer = ""
+print(table: cities, style: .unicode, stream: &buffer)
+assert(buffer == text)
 ```
 
-## What's the next step?!
-I'm going to support more types!
-- tuple
-- decodable / encodable
-- custom data type
+Nonempty tables end in a newline. The stream receives exactly the returned text, including any extra `terminator`.
 
-Table Style
-- ascii table
-- dashed table
-- and more
+## How it works
 
-## Unit Tests
-The library uses Swift Testing framework with 25+ test cases covering Unicode handling, performance, and edge cases.
+[Rows](Sources/Table/Rows.swift) turn input into headers and cells. [Layout](Sources/Table/Layout.swift) measures [display widths](Sources/Table/DisplayWidth.swift) once, then builds the grid. [Print](Sources/Table/Table.swift), [Apple logging](Sources/Table/AppleLogger.swift) and [swift-log](Sources/TableLogging/TableLogging.swift) share the same renderer.
 
-## Contributing to Table
-Contributions to the Table are welcomed and encouraged!
+## Performance
 
-## Contact Me
-If you have any questions about `Table`, please email me at shawn@shawnbaek.com
+Time per `print(table:style:)` call in microseconds (µs), with Unicode borders and stdout redirected to `/dev/null`. This includes formatting and writing to stdout. It excludes terminal painting and log delivery.
+
+| Input | 2.1.1 median | 2.2.0 median | 2.2.0 P95 |
+| --- | ---: | ---: | ---: |
+| ASCII, 1 × 4 | 12.38 | 3.58 | 5.38 |
+| ASCII, 100 × 4 | 706.08 | 134.46 | 209.71 |
+| Korean, Japanese, English and flags, 100 × 4 | 732.83 | 298.75 | 336.54 |
+| ASCII, 100 × 100 | 24,225.46 | 2,101.08 | 2,378.25 |
+| Named tuples, 100 × 4 | — | 672.38 | 780.29 |
+
+Swift 6.1.3, Linux arm64, Docker with two CPUs, `-O`. Each column shows the median of three runs of 51 timed calls per case. Latency varied across runs, especially at P95. [Raw measurements](Benchmarks/linux-arm64.csv) include render-only timings and the baseline P95.
+
+To reproduce, fetch the `2.1.1` tag and run [`Benchmarks/run.sh`](Benchmarks/run.sh) from the repository root. The script omits the old Apple logger and its import so the original print code can run on Linux.
+
+Run `swift test` for the layout and logging tests. See the [MIT license](LICENSE) and [Unicode data license](Unicode-LICENSE.txt).

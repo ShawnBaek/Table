@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="283" viewBox="0 0 740 283">
+<title>Halfwidth and fullwidth characters in Table</title>
+<rect width="100%" height="100%" rx="14" fill="#111214"/>
+<path d="M42 34V247.5 M234 34V247.5 M442 34V247.5 M698 34V247.5 M42 34H698 M42 95H698 M42 247.5H698" stroke="#919398" stroke-width="1.4" fill="none"/>
+<g font-family="Menlo, Consolas, monospace" font-size="22" fill="#fafafa">
+<text y="72.5" fill="#bfc3c7"><tspan x="66" textLength="64.0" lengthAdjust="spacingAndGlyphs">Text</tspan><tspan x="258" textLength="96.0" lengthAdjust="spacingAndGlyphs">Sample</tspan><tspan x="466" textLength="64.0" lengthAdjust="spacingAndGlyphs">More</tspan></text>
+<text y="133.5"><tspan x="66" textLength="144.0" lengthAdjust="spacingAndGlyphs">Halfwidth</tspan><tspan x="258" textLength="80.0" lengthAdjust="spacingAndGlyphs">ｶﾞｲﾄﾞ</tspan><tspan x="466" textLength="48.0" lengthAdjust="spacingAndGlyphs">ABC</tspan><tspan x="530" textLength="48.0" lengthAdjust="spacingAndGlyphs">123</tspan></text>
+<text y="164"><tspan x="66" textLength="144.0" lengthAdjust="spacingAndGlyphs">Fullwidth</tspan><tspan x="258" textLength="96.0" lengthAdjust="spacingAndGlyphs">ガイド</tspan><tspan x="466" textLength="96.0" lengthAdjust="spacingAndGlyphs">ＡＢＣ</tspan><tspan x="578" textLength="96.0" lengthAdjust="spacingAndGlyphs">１２３</tspan></text>
+<text y="194.5"><tspan x="66" textLength="80.0" lengthAdjust="spacingAndGlyphs">Mixed</tspan><tspan x="258" textLength="64.0" lengthAdjust="spacingAndGlyphs">東京</tspan><tspan x="338" textLength="80.0" lengthAdjust="spacingAndGlyphs">Tokyo</tspan><tspan x="466" textLength="64.0" lengthAdjust="spacingAndGlyphs">서울</tspan><tspan x="546" textLength="80.0" lengthAdjust="spacingAndGlyphs">Seoul</tspan></text>
+<text y="225"><tspan x="66" textLength="80.0" lengthAdjust="spacingAndGlyphs">Emoji</tspan><tspan x="258" textLength="32.0" lengthAdjust="spacingAndGlyphs">👋</tspan><tspan x="306" textLength="32.0" lengthAdjust="spacingAndGlyphs">🎉</tspan><tspan x="466" textLength="32.0" lengthAdjust="spacingAndGlyphs">☕</tspan><tspan x="514" textLength="32.0" lengthAdjust="spacingAndGlyphs">🚀</tspan></text>
+</g>
+</svg>
