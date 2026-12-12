@@ -148,7 +148,16 @@ print(table: [
 ], header: ["Text", "Sample", "More"], style: .unicode)
 ```
 
-[Plain-text output](Examples/output.txt) · [Column layout](Images/widths.svg) from the Linux demo in xterm.js with its Unicode 11 width provider.
+```text
+┌───────────┬────────────┬───────────────┐
+│ Text      │ Sample     │ More          │
+├───────────┼────────────┼───────────────┤
+│ Halfwidth │ ｶﾞｲﾄﾞ      │ ABC 123       │
+│ Fullwidth │ ガイド     │ ＡＢＣ １２３ │
+│ Mixed     │ 東京 Tokyo │ 서울 Seoul    │
+│ Emoji     │ 👋 🎉      │ ☕ 🚀         │
+└───────────┴────────────┴───────────────┘
+```
 
 Table uses [Unicode East Asian Width](https://www.unicode.org/reports/tr11/) and measures emoji sequences as a unit. Ambiguous characters default to one column. Fonts, bidirectional text and terminal settings can affect the final alignment. For example, xterm.js’s experimental grapheme mode treats `ｶﾞ` as one column. Some terminals split joined emoji into multiple glyphs. Control characters such as tabs and line breaks appear as escaped text.
 
