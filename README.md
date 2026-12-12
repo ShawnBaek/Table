@@ -1,24 +1,45 @@
-<img src="Images/table.svg" width="920" alt="Table — print(table: cities) displays Seoul, Tokyo and Singapore with city, code and localTime columns.">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme-design/cover-dark.png">
+  <img src="docs/readme-design/cover.png" width="936" alt="Table — English, Korean and Japanese in three columns">
+</picture>
 
-**You already know how to use Table.** Add `table:` to `print` or `logger.log`.
+**Print a table in the Swift console.**
+
+When I practice coding interview questions, I want to see the result right away. Table prints arrays and dictionaries in columns, much like `console.table` in JavaScript.
+
+<p><a href="#install">Install</a> · <a href="#designed-to-feel-like-swift">Examples</a> · <a href="#halfwidth-and-fullwidth-characters">Unicode</a> · <a href="#logging">Logger</a></p>
+
+## Try it in a playground
+
+Add the package, then paste this into a Swift file.
 
 ```swift
 import Table
 
-let cities = [
-    (city: "서울", code: "SEL", localTime: "09:00"),
-    (city: "東京", code: "TYO", localTime: "09:00"),
-    (city: "Singapore", code: "SIN", localTime: "08:00"),
-]
-
-print(table: cities, style: .unicode)
+print(
+    table: [["1", "Hello"], ["2", "World"]],
+    header: ["ID", "Word"],
+    style: .unicode
+)
 ```
 
-**Halfwidth and fullwidth support** · [Japanese examples](#halfwidth-and-fullwidth-characters) · [Install](#install) · [Swift on Server](#swift-on-server) · [Performance](#performance)
+```text
+┌────┬───────┐
+│ ID │ Word  │
+├────┼───────┤
+│ 1  │ Hello │
+│ 2  │ World │
+└────┴───────┘
+```
+
+Leave out `style` to print ASCII borders. Table supports Korean, Chinese, Japanese [halfwidth and fullwidth characters](#halfwidth-and-fullwidth-characters), and emoji.
+
+## Requirements
+
+- Swift 6.1+
+- Linux, macOS 11+, iOS 14+, tvOS 14+ or watchOS 7+
 
 ## Install
-
-Swift 6.1+ · Linux · macOS 11+ · iOS 14+ · tvOS 14+ · watchOS 7+
 
 In Xcode, choose **File → Add Package Dependencies** and paste the URL below. Choose **Up to Next Major Version** from `2.2.0` and add the **Table** product.
 
@@ -36,16 +57,30 @@ In `Package.swift`, add the package and link the product to your target.
 .product(name: "Table", package: "Table")
 ```
 
-Run the example above and look for three rows with the tuple labels as headers. From a checkout, run `swift run TableDemo` to see [both examples](Examples/TableDemo/main.swift).
+From a checkout, run `swift run TableDemo` to try the [examples](Examples/TableDemo/main.swift) and compare the [console output](Examples/output.txt).
 
 ## Designed to feel like Swift
 
-I wanted something like JavaScript’s `console.table()` while practicing coding interviews in Swift.
+Add `table:` to `print` or `logger.log`. Named tuples supply the column headers.
 
 ```diff
 - print(cities)
 + print(table: cities)
 ```
+
+```swift
+import Table
+
+let cities = [
+    (city: "서울", code: "SEL", localTime: "09:00"),
+    (city: "東京", code: "TYO", localTime: "09:00"),
+    (city: "Singapore", code: "SIN", localTime: "08:00"),
+]
+
+print(table: cities, style: .unicode)
+```
+
+## Usage
 
 Use the values you already have. You don’t need to adopt a protocol.
 
@@ -113,9 +148,7 @@ print(table: [
 ], header: ["Text", "Sample", "More"], style: .unicode)
 ```
 
-<img src="Images/widths.svg" width="740" alt="The halfwidth ｶﾞｲﾄﾞ, fullwidth ガイド, mixed Korean and Japanese, and emoji rows share the same column boundaries.">
-
-[Plain-text output](Examples/output.txt) · Both illustrations use cell positions captured from the Linux demo in xterm.js with its Unicode 11 width provider.
+[Plain-text output](Examples/output.txt) · [Column layout](Images/widths.svg) from the Linux demo in xterm.js with its Unicode 11 width provider.
 
 Table uses [Unicode East Asian Width](https://www.unicode.org/reports/tr11/) and measures emoji sequences as a unit. Ambiguous characters default to one column. Fonts, bidirectional text and terminal settings can affect the final alignment. For example, xterm.js’s experimental grapheme mode treats `ｶﾞ` as one column. Some terminals split joined emoji into multiple glyphs. Control characters such as tabs and line breaks appear as escaped text.
 
