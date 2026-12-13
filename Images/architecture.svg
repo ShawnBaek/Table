@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="614" viewBox="0 0 640 614" role="img" aria-labelledby="title description">
+  <title id="title">Table high-level design</title>
+  <desc id="description">An app calls print with a table or a logger adapter. Each adapter sends data and options to TableRenderer.render and receives a string. The renderer uses TableRows for headers and rows, and Cell for ASCII or display-width measurement.</desc>
+  <style>
+    svg { font-family: -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; color: #141618 }
+    text { fill: currentColor; text-anchor: middle; font-size: 20px }
+    .name { font-weight: 650; font-size: 24px; letter-spacing: -.65px }
+    .tag { text-anchor: start; font-size: 15px; font-weight: 700; letter-spacing: 2px }
+    .card { fill: #eff1f3 }
+    .group { fill: none; stroke: #bdc3ca; stroke-width: 1.4 }
+    .edge { fill: none; stroke: currentColor; stroke-width: 1.8; marker-end: url(#arrow) }
+    .sdk { fill: #15171a }
+    .sdkName { fill: #fff }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #f3f5f8 }
+      .group { stroke: #484e55 }
+      .card { fill: #23272d }
+      .sdk { fill: #f3f5f8 }
+      .sdkName { fill: #101418 }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8Z" fill="currentColor"/></marker>
+  </defs>
+  <g id="app" data-source="README.md">
+    <rect class="card" x="60" y="8" width="520" height="78" rx="14"/>
+    <text class="tag" x="80" y="35">APP</text>
+    <text class="name" x="320" y="50">Your Swift code</text>
+    <text x="320" y="74">Table data and rendering options</text>
+  </g>
+  <g id="call-print" data-from="app" data-to="print-adapter">
+    <path class="edge" d="M200 86V138"/><text x="120" y="118">Calls</text>
+  </g>
+  <g id="call-logger" data-from="app" data-to="logger-adapter">
+    <path class="edge" d="M440 86V138"/><text x="520" y="118">Calls</text>
+  </g>
+  <g id="print-adapter" data-source="Sources/Table/Table.swift">
+    <rect class="card" x="20" y="143" width="292" height="88" rx="14"/>
+    <text class="name" x="166" y="179">print(table:)</text>
+    <text x="166" y="209">Standard output or stream</text>
+  </g>
+  <g id="logger-adapter" data-source="Sources/Table/AppleLogger.swift Sources/TableLogging/TableLogging.swift">
+    <rect class="card" x="328" y="143" width="292" height="88" rx="14"/>
+    <text class="name" x="474" y="179">logger.log(level:table:)</text>
+    <text x="474" y="209">Apple logging or swift-log</text>
+  </g>
+  <rect class="group" x="4" y="301" width="632" height="305" rx="18"/>
+  <g id="print-input" data-from="print-adapter" data-to="renderer"><path class="edge" d="M268 231V315"/><text x="222" y="273">Input</text></g>
+  <g id="logger-input" data-from="logger-adapter" data-to="renderer"><path class="edge" d="M372 231V315"/><text x="418" y="273">Input</text></g>
+  <g id="renderer" data-source="Sources/Table/Layout.swift">
+    <rect class="sdk" x="60" y="320" width="520" height="82" rx="14"/>
+    <text class="tag sdkName" x="80" y="348">SDK</text>
+    <text class="name sdkName" x="320" y="367">TableRenderer.render</text>
+    <text class="sdkName" x="320" y="391">Column widths, padding and borders</text>
+  </g>
+  <g id="print-output" data-from="renderer" data-to="print-adapter"><path class="edge" d="M76 320V236"/><text x="123" y="273">String</text></g>
+  <g id="logger-output" data-from="renderer" data-to="logger-adapter"><path class="edge" d="M564 320V236"/><text x="517" y="273">String</text></g>
+  <g id="rows-edge" data-from="renderer" data-to="rows"><path class="edge" d="M168 402V476"/><text x="92" y="442">Reads</text></g>
+  <g id="cell-edge" data-from="renderer" data-to="cell"><path class="edge" d="M472 402V476"/><text x="546" y="442">Measures</text></g>
+  <g id="rows" data-source="Sources/Table/Rows.swift">
+    <rect class="card" x="20" y="481" width="292" height="96" rx="14"/>
+    <text class="name" x="166" y="520">TableRows</text>
+    <text x="166" y="550">Headers and rows</text>
+  </g>
+  <g id="cell" data-source="Sources/Table/Layout.swift Sources/Table/DisplayWidth.swift">
+    <rect class="card" x="328" y="481" width="292" height="96" rx="14"/>
+    <text class="name" x="474" y="520">Cell</text>
+    <text x="474" y="550">Text and display width</text>
+  </g>
+</svg>

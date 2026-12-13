@@ -7,7 +7,7 @@
 
 When I practice coding interview questions, I want to see the result right away. Table prints arrays and dictionaries in columns, much like `console.table` in JavaScript.
 
-<p><a href="#install">Install</a> · <a href="#designed-to-feel-like-swift">Examples</a> · <a href="#halfwidth-and-fullwidth-characters">Unicode</a> · <a href="#logging">Logger</a></p>
+<p><a href="#install">Install</a> · <a href="#designed-to-feel-like-swift">Examples</a> · <a href="#halfwidth-and-fullwidth-characters">Unicode</a> · <a href="#logging">Logger</a> · <a href="#how-it-works">How it works</a></p>
 
 ## Try it in a playground
 
@@ -200,7 +200,19 @@ Nonempty tables end in a newline. The stream receives exactly the returned text,
 
 ## How it works
 
-[Rows](Sources/Table/Rows.swift) turn input into headers and cells. [Layout](Sources/Table/Layout.swift) measures [display widths](Sources/Table/DisplayWidth.swift) once, then builds the grid. [Print](Sources/Table/Table.swift), [Apple logging](Sources/Table/AppleLogger.swift) and [swift-log](Sources/TableLogging/TableLogging.swift) share the same renderer.
+<p align="center">
+  <img src="Images/architecture.svg" width="600" alt="Print and both loggers call TableRenderer.render. It uses TableRows and Cell to measure the grid, then returns a string to the caller.">
+</p>
+
+[`print(table:)`](Sources/Table/Table.swift), [Apple logging](Sources/Table/AppleLogger.swift) and [swift-log](Sources/TableLogging/TableLogging.swift) all call [`TableRenderer.render`](Sources/Table/Layout.swift#L101-L163). The renderer returns a string. The caller decides where to send it.
+
+[`TableRows`](Sources/Table/Rows.swift) turns Swift values into rows and an optional header. Each [`Cell`](Sources/Table/Layout.swift#L165-L178) stores the text and its width. Printable ASCII takes one column per byte. For other text, Table escapes control characters and measures [display width](Sources/Table/DisplayWidth.swift).
+
+Take a column with just `ｶﾞｲﾄﾞ` and `ガイド`. The halfwidth spelling takes **5 columns**, including two sound marks. The fullwidth spelling takes **6**. With the default alignment, Table adds one extra space after `ｶﾞｲﾄﾞ` so both right borders line up.
+
+### Where it could improve
+
+Even when you pass a `TextOutputStream`, Table keeps the measured cells and builds the full string before writing it. That makes it easy to return exactly what was printed. For large tables, a separate API could measure column widths first, then write one row at a time without building the full output string.
 
 ## Performance
 
