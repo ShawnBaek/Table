@@ -45,8 +45,8 @@
     <text x="474" y="209">Apple logging or swift-log</text>
   </g>
   <rect class="group" x="4" y="301" width="632" height="305" rx="18"/>
-  <g id="print-input" data-from="print-adapter" data-to="renderer"><path class="edge" d="M268 231V315"/><text x="222" y="273">Input</text></g>
-  <g id="logger-input" data-from="logger-adapter" data-to="renderer"><path class="edge" d="M372 231V315"/><text x="418" y="273">Input</text></g>
+  <g id="print-input" data-from="print-adapter" data-to="renderer"><path class="edge" d="M268 231V315"/><text x="222" y="273">Data</text></g>
+  <g id="logger-input" data-from="logger-adapter" data-to="renderer"><path class="edge" d="M372 231V315"/><text x="418" y="273">Data</text></g>
   <g id="renderer" data-source="Sources/Table/Layout.swift">
     <rect class="sdk" x="60" y="320" width="520" height="82" rx="14"/>
     <text class="tag sdkName" x="80" y="348">SDK</text>
@@ -60,11 +60,11 @@
   <g id="rows" data-source="Sources/Table/Rows.swift">
     <rect class="card" x="20" y="481" width="292" height="96" rx="14"/>
     <text class="name" x="166" y="520">TableRows</text>
-    <text x="166" y="550">Headers and rows</text>
+    <text x="166" y="550">header · rows</text>
   </g>
   <g id="cell" data-source="Sources/Table/Layout.swift Sources/Table/DisplayWidth.swift">
     <rect class="card" x="328" y="481" width="292" height="96" rx="14"/>
-    <text class="name" x="474" y="520">Cell</text>
-    <text x="474" y="550">Text and display width</text>
+    <text class="name" x="474" y="520">TableRenderer.Cell</text>
+    <text x="474" y="550">text · width</text>
   </g>
 </svg>

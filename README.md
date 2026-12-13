@@ -204,9 +204,20 @@ Nonempty tables end in a newline. The stream receives exactly the returned text,
   <img src="Images/architecture.svg" width="600" alt="Print and both loggers call TableRenderer.render. It uses TableRows and Cell to measure the grid, then returns a string to the caller.">
 </p>
 
-[`print(table:)`](Sources/Table/Table.swift), [Apple logging](Sources/Table/AppleLogger.swift) and [swift-log](Sources/TableLogging/TableLogging.swift) all call [`TableRenderer.render`](Sources/Table/Layout.swift#L101-L163). The renderer returns a string. The caller decides where to send it.
+### Follow one call
 
-[`TableRows`](Sources/Table/Rows.swift) turns Swift values into rows and an optional header. Each [`Cell`](Sources/Table/Layout.swift#L165-L178) stores the text and its width. Printable ASCII takes one column per byte. For other text, Table escapes control characters and measures [display width](Sources/Table/DisplayWidth.swift).
+Run [`TableDemo`](Examples/TableDemo/main.swift#L3-L9) and follow the first row of `print(table: cities, style: .unicode)` through the source.
+
+| Component | What goes in | What comes out |
+| --- | --- | --- |
+| [`print(table:)`](Sources/Table/Table.swift#L4-L30) | An array of named tuples and `.unicode` | A call to `TableRenderer.render` with the data and layout options |
+| [`TableRows.init`](Sources/Table/Rows.swift#L5-L60) | `(city: "서울", code: "SEL", localTime: "09:00")` and the other cities | Header labels from the tuple fields and a first row of `["서울", "SEL", "09:00"]` |
+| [`TableRenderer.Cell`](Sources/Table/Layout.swift#L165-L178) | Each header and cell | Text and its width in terminal columns. [`displayWidth`](Sources/Table/DisplayWidth.swift) measures `서울` as 4. Printable ASCII takes one column per byte. |
+| Grid assembly inside [`TableRenderer.render`](Sources/Table/Layout.swift#L124-L163) | Measured cells and the widest value in each column | One [formatted string](Examples/output.txt#L1-L7) with borders, padding and a final newline |
+
+`print` writes the string to stdout or your stream and returns it. Call `TableRenderer.render` directly to skip the write. [Apple’s Logger](Sources/Table/AppleLogger.swift#L7-L21) and [swift-log](Sources/TableLogging/TableLogging.swift#L8-L35) use the same renderer and send each nonempty table as one log event.
+
+### Why measure display width?
 
 Take a column with just `ｶﾞｲﾄﾞ` and `ガイド`. The halfwidth spelling takes **5 columns**, including two sound marks. The fullwidth spelling takes **6**. With the default alignment, Table adds one extra space after `ｶﾞｲﾄﾞ` so both right borders line up.
 
